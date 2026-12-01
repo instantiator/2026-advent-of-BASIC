@@ -6,10 +6,12 @@ The BBC's primary language and operating system is [BBC BASIC](https://www.bbcba
 
 I'm using the [Owlet BBC BASIC editor](https://bbcmic.ro/) for now - although if the data grows by much for some of the later challenges I'll probably have to switch to something cleverer. BBC BASIC is pretty limited:
 
-- It's slow
+- It's interpreted on a 6502 process running at 2MHz (that's slow!)
 - It can't handle large integers[^int-range]
+- There's not a lot of memory available[^ram]
 
 [^int-range]: Integer values supported by BBC BASIC run from `-2147483648` to `+2147483647`.
+[^ram]: RAM is shared with the screen. In different modes, the screen consumes different amounts of memory. Mode 4 (medium resolution, 1-bit colour) leaves 18.5KB. Mode 7 (teletext) leaves 27.5KB. High colour graphics leave less for the program.
 
 I created some tools in 2022 that may come in handy:
 
