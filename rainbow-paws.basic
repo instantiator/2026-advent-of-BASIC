@@ -1,0 +1,17 @@
+MO.2:T%=150
+D.0,0,30,-23,-10,20,-20,60,15,-45,30,13
+F.Y=-300TO1024S.300
+V.29,640-T%;Y;:PROCb(0.3)
+V.29,640+T%;Y+T%;:PROCb(-0.3)
+N.:V.5
+END
+DEFPROCb(a):GC.0,C%MOD7+1:PROCc(a,-1):PROCc(a,1):C%=C%+1:E.
+DEFPROCc(a,f)
+RES.:F.I=1TO4:PROCp(a,f):V.25,4,X%;Y%;25,&99,FNr;0;:N.
+E.
+DEFPROCp(a,f)
+READx,y:x=f*x*2:y=y*2
+X%=x*COS(a)-y*SIN(a)
+Y%=x*SIN(a)+y*COS(a)
+E.
+DEFFNr:READn:=n*2
